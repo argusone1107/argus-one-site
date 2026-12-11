@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Project — YI XIAO ZHOU (ARGUS)</title><link rel="stylesheet" href="https://use.typekit.net/pks3krt.css"><link rel="stylesheet" href="style.css?v=image-top-20261211"></head>
+<body class="project-page"><header class="site-header">
+    <div class="header-left">
+      <a class="identity" href="index.html">YI XIAO ZHOU (ARGUS)</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="work.html">WORKS</a>
+        <a href="about.html">ABOUT</a>
+        <a href="mailto:argusone1107@gmail.com">CONTACT</a>
+      </nav>
+    </div>
+    <span class="cabinet-label">CABINET</span>
+  </header>
+<main class="columns"><section class="column work-column"><div class="column-scroll project-scroll" id="project-content"></div></section><aside class="column cabinet-column"><div class="column-scroll discourse" id="project-discourse"></div></aside></main><script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.13/p5.min.js"></script><script src="script.js"></script><script>
+const projects={
+ 'modern-business-penmanship':{title:'MODERN BUSINESS PENMANSHIP, PUBLICATION DESIGN, 2025',images:['1-ending.jpg','1-cover1.jpg','1-preface1.jpg','1-preface2.jpg','1-pla3.jpg'].map(file=>`images/projects/modern-business-penmanship/${file}`),alt:'Modern Business Penmanship publication design'},
+ 'detour':{title:'DETOUR, PUBLICATION DESIGN, 2026',images:['images/projects/detour/01.jpg','images/projects/detour/02.jpg'],alt:'Detour publication design'},
+ 'visit-arnhem':{title:'VISIT ARNHEM, LA ARTBOOK FAIR, 2026',images:['images/projects/visit-arnhem/billboard-2-resize.jpg'],alt:'Visit Arnhem, LA Artbook Fair'},
+ 'personal-property':{title:'PERSONAL PROPERTY, PUBLICATION DESIGN, 2025',images:['p-e.jpg','cover.jpg','p-1.jpg','p-2.jpg','p-e2.jpg'].map(file=>`images/projects/personal-property/${file}`),alt:'Personal Property publication design'},
+ 'workout-typografie':{title:'WORKOUT TYPOGRAFIE, ARNHEM, 2026',images:Array.from({length:8},(_,i)=>`images/projects/workout-typografie/${String(i+1).padStart(2,'0')}.jpg`),alt:'Workplaats Typografie project'},
+ 'typography':{title:'WORKOUT TYPOGRAFIE, ARNHEM, 2026',images:Array.from({length:8},(_,i)=>`images/projects/workout-typografie/${String(i+1).padStart(2,'0')}.jpg`),alt:'Workplaats Typografie project'},
+ 'alice-postcard':{title:'ALICE THROUGH THE LOOKING-GLASS, POSTCARD',images:['images/cabinet-alice.jpg'],alt:'Alice Through the Looking-Glass postcard'},
+ 'figure':{title:'',images:['images/cabinet-figure.jpg'],alt:'Figure seen through a reflective window'}
+};
+const p=projects[new URLSearchParams(location.search).get('work')]||projects['visit-arnhem'];
+document.title=(p.title||'Project')+' — YI XIAO ZHOU (ARGUS)';
+document.getElementById('project-discourse').innerHTML=`<p>${p.title}</p><p>Project discourse to be added.</p>`;
+document.getElementById('project-content').innerHTML=`<article class="project-view"><div class="project-gallery" tabindex="0" aria-label="${p.title}: image gallery">${p.images.map((image,i)=>`<div class="project-slide"><img class="project-image" src="${image}" alt="${p.alt}, image ${i+1} of ${p.images.length}" draggable="false"></div>`).join('')}</div><p class="project-meta">${p.title}</p></article>`;
+const gallery=document.querySelector('.project-gallery');
+gallery.addEventListener('wheel',event=>{if(Math.abs(event.deltaY)>Math.abs(event.deltaX)){gallery.scrollLeft+=event.deltaY;event.preventDefault();}},{passive:false});
+gallery.addEventListener('keydown',event=>{if(event.key==='ArrowRight'){gallery.scrollBy({left:gallery.clientWidth,behavior:'smooth'});event.preventDefault();}if(event.key==='ArrowLeft'){gallery.scrollBy({left:-gallery.clientWidth,behavior:'smooth'});event.preventDefault();}});
+</script></body></html>

@@ -1,0 +1,118 @@
+(() => {
+  // Fixed values from the saved sketch; its design controls stay off the page.
+  const settings = { length: 1440, wobble: 6, jitter: 0.6, weight: 14, gray: 10, displayScale: 1.2, growMs: 9000, holdMs: 10000 };
+  new p5((p) => {
+    let trail = [], visible = 0, started = 0, phase = 'growth', phaseAt = 0, seedWobble = 0;
+    function generateTrail() {
+      trail = [];
+      const margin = 19 + settings.weight / 2;
+      const scale = settings.displayScale;
+      const baseMinX = 10 + margin, baseMaxX = p.width - 10 - margin;
+      const baseMinY = 10 + margin, baseMaxY = p.height - 10 - margin;
+      const minX = p.width / 2 + (baseMinX - p.width / 2) / scale;
+      const maxX = p.width / 2 + (baseMaxX - p.width / 2) / scale;
+      const minY = p.height / 2 + (baseMinY - p.height / 2) / scale;
+      const maxY = p.height / 2 + (baseMaxY - p.height / 2) / scale;
+      let x = p.random(minX + 30, maxX - 30);
+      let y = p.random(minY + 30, maxY - 30);
+      let angle = p.random(p.TWO_PI);
+      const stepSize = 2.6;
+      const angleMemory = [];
+      seedWobble = p.random(1000);
+      for (let i = 0; i < settings.length; i++) {
+        trail.push({ x, y, progress: i / settings.length });
+        const n = p.noise(seedWobble + i * .02);
+        const drift = p.map(n, 0, 1, -1, 1) * settings.wobble * .035;
+        const fracture = (p.random() - .5) * settings.jitter * .7;
+        let antiLoop = 0;
+        if (angleMemory.length > 10) {
+          const average = angleMemory.reduce((a, b) => a + b, 0) / angleMemory.length;
+          antiLoop = (angle - average) * -.12;
+        }
+        angle += drift + fracture + antiLoop;
+        angleMemory.push(angle);
+        if (angleMemory.length > 18) angleMemory.shift();
+        let nextX = x + p.cos(angle) * stepSize;
+        let nextY = y + p.sin(angle) * stepSize;
+        if (nextX < minX || nextX > maxX) {
+          angle = p.PI - angle;
+          nextX = x + p.cos(angle) * stepSize;
+          nextY = y + p.sin(angle) * stepSize;
+        }
+        if (nextY < minY || nextY > maxY) {
+          angle = -angle;
+          nextX = x + p.cos(angle) * stepSize;
+          nextY = y + p.sin(angle) * stepSize;
+        }
+        if (i > 30) {
+          for (let j = 0; j < i - 20; j += 4) {
+            if (p.dist(nextX, nextY, trail[j].x, trail[j].y) < settings.weight * .9) {
+              angle += p.random(-1.2, 1.2);
+              nextX = x + p.cos(angle) * stepSize;
+              nextY = y + p.sin(angle) * stepSize;
+              break;
+            }
+          }
+        }
+        x = p.constrain(nextX, minX, maxX);
+        y = p.constrain(nextY, minY, maxY);
+      }
+      visible = 1; started = p.millis(); phase = 'growth';
+    }
+    function drawTrail(count, alpha = 255) {
+      p.push();
+      p.translate(p.width / 2, p.height / 2);
+      p.scale(settings.displayScale);
+      p.translate(-p.width / 2, -p.height / 2);
+      p.noFill(); p.stroke(settings.gray, alpha); p.strokeCap(p.ROUND); p.strokeJoin(p.ROUND);
+      for (let i = 0; i < count - 1; i++) {
+        const a = trail[i], b = trail[i + 1], t = Math.pow(a.progress, 1.6);
+        const weight = p.map(t, 0, 1, settings.weight * .15, settings.weight);
+        p.strokeWeight(Math.max(.8, weight + p.map(p.noise(i * .03), 0, 1, -weight * .12, weight * .12)));
+        p.line(a.x, a.y, b.x, b.y);
+      }
+    }
+    function pointHitsTrail(x, y) {
+      const limit = Math.max(13, settings.weight);
+      for (let i = 1; i < Math.min(visible, trail.length); i += 3) {
+        const a = trail[i - 1], b = trail[i], dx = b.x - a.x, dy = b.y - a.y;
+        const t = p.constrain(((x-a.x)*dx + (y-a.y)*dy) / (dx*dx + dy*dy || 1), 0, 1);
+        if (p.dist(x, y, a.x+t*dx, a.y+t*dy) < limit) return true;
+      }
+      return false;
+    }
+    p.setup = () => {
+      const canvas = p.createCanvas(p.windowWidth, p.windowHeight);
+      canvas.elt.id = 'generative-layer';
+      canvas.position(0, 0);
+      canvas.style('position', 'fixed'); canvas.style('inset', '0'); canvas.style('z-index', '2'); canvas.style('pointer-events', 'none');
+      p.pixelDensity(Math.min(window.devicePixelRatio || 1, 2));
+      generateTrail();
+      window.addEventListener('pointerdown', (event) => {
+        if (phase === 'fade' || phase === 'waiting-next') return;
+        const rect = canvas.elt.getBoundingClientRect();
+        const x = event.clientX - rect.left, y = event.clientY - rect.top;
+        if (pointHitsTrail(x, y)) { event.preventDefault(); phase = 'fade'; phaseAt = p.millis(); }
+      }, true);
+    };
+    p.draw = () => {
+      p.clear();
+      if (phase === 'growth') {
+        visible = Math.min(trail.length, Math.max(1, Math.floor((p.millis() - started) / settings.growMs * trail.length)));
+        if (visible >= trail.length) { phase = 'hold'; started = p.millis(); }
+      } else if (phase === 'hold' && p.millis() - started >= settings.holdMs) {
+        phase = 'waiting';
+      }
+      if (phase === 'fade') {
+        const alpha = p.map(p.millis() - phaseAt, 0, 950, 255, 0, true);
+        drawTrail(Math.min(visible, trail.length), alpha);
+        if (p.millis() - phaseAt > 950) { phase = 'waiting-next'; phaseAt = p.millis(); }
+      } else if (phase !== 'waiting-next') {
+        drawTrail(visible);
+      } else if (p.millis() - phaseAt > 2500) {
+        generateTrail();
+      }
+    };
+    p.windowResized = () => { p.resizeCanvas(p.windowWidth, p.windowHeight); generateTrail(); };
+  });
+})();
