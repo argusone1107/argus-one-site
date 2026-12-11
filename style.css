@@ -94,7 +94,7 @@ a { color: inherit; text-decoration: none; }
   .header-left { gap: 0; padding-right: 3mm; }
   .header-left { position: static; }
   .main-nav { position: static; margin-left: 2.5mm; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; white-space: normal; }
-  .main-nav { gap: 2.5mm; }
+  .main-nav { gap: 0.83mm; }
   .cabinet-label { padding-left: 10px; }
   .columns { height: auto; min-height: calc(100dvh - 75px); grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
   .column-scroll { overflow: visible; height: auto; }
@@ -138,7 +138,7 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 700px) {
   .header-left { gap: 0; padding-right: 3mm; }
   .identity, .main-nav a, .cabinet-label { font-size: 8pt; }
-  .main-nav { margin-left: 2.5mm; flex-direction: column; align-items: flex-start; gap: 2.5mm; }
+  .main-nav { margin-left: 2.5mm; flex-direction: column; align-items: flex-start; gap: 0.83mm; }
   .cabinet-label { padding-left: 8px; }
   .dot-rail-cabinet { width: 9px; }
   .dot-rail span { width: 9px; height: 9px; }
@@ -146,5 +146,5 @@ a { color: inherit; text-decoration: none; }
   .discourse, .text-page .discourse, .text-page .discourse *, .project-page .discourse, .project-page .discourse *,
   .works-page .text-panel, .works-page .text-panel *,
   .about-page .about-copy, .about-page .about-left, .about-page .about-left *,
-  .about-page .about-statement, .about-page .about-statement * { font-size: 6pt; }
+  .about-page .about-statement, .about-page .about-statement * { font-size: 5pt; }
 }
