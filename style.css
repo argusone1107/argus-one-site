@@ -41,7 +41,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 11pt; line-height: 1.05; letter-spacing: .02em;
 }
 .header-left { grid-column: 1; grid-row: 1; position: relative; display: flex; align-items: start; justify-content: flex-start; gap: 10mm; min-width: 0; padding-right: 5mm; }
-.identity, .main-nav a, .cabinet-label { font-family: "packard-new-style", Georgia, serif; font-size: 11pt; font-weight: 700; }
+.identity, .main-nav a, .cabinet-label { font-family: "packard-new-style", Georgia, serif; font-size: 12pt; font-weight: 700; }
 .identity { flex: 0 0 auto; }
 .site-header .identity, .site-header .main-nav a { -webkit-text-stroke: 0 transparent; transition: -webkit-text-stroke 120ms ease; }
 .site-header .identity:hover, .site-header .main-nav a:hover,
@@ -137,7 +137,7 @@ a { color: inherit; text-decoration: none; }
 .dot-rail span { display: block; width: 12px; height: 12px; border-radius: 50%; background: currentColor; }
 @media (max-width: 700px) {
   .header-left { gap: 0; padding-right: 3mm; }
-  .identity, .main-nav a, .cabinet-label { font-size: 8pt; }
+  .identity, .main-nav a, .cabinet-label { font-size: 9pt; }
   .main-nav { margin-left: 2.5mm; flex-direction: column; align-items: flex-start; gap: 0.83mm; }
   .cabinet-label { padding-left: 8px; }
   .dot-rail-cabinet { width: 9px; }
