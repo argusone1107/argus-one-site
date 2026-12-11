@@ -3,8 +3,10 @@
   const settings = { length: 1440, wobble: 6, jitter: 0.6, weight: 14, gray: 10, displayScale: 1.2, growMs: 9000, holdMs: 10000 };
   new p5((p) => {
     let trail = [], visible = 0, started = 0, phase = 'growth', phaseAt = 0, seedWobble = 0;
+    const activeTrailLength = () => Math.round(settings.length * (p.windowWidth <= 700 ? 0.7 : 1));
     function generateTrail() {
       trail = [];
+      const length = activeTrailLength();
       const margin = 19 + settings.weight / 2;
       const scale = settings.displayScale;
       const baseMinX = 10 + margin, baseMaxX = p.width - 10 - margin;
@@ -19,8 +21,8 @@
       const stepSize = 2.6;
       const angleMemory = [];
       seedWobble = p.random(1000);
-      for (let i = 0; i < settings.length; i++) {
-        trail.push({ x, y, progress: i / settings.length });
+      for (let i = 0; i < length; i++) {
+        trail.push({ x, y, progress: i / length });
         const n = p.noise(seedWobble + i * .02);
         const drift = p.map(n, 0, 1, -1, 1) * settings.wobble * .035;
         const fracture = (p.random() - .5) * settings.jitter * .7;
