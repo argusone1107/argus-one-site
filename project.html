@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Project — YI XIAO ZHOU (ARGUS)</title><link rel="stylesheet" href="https://use.typekit.net/pks3krt.css"><link rel="stylesheet" href="style.css?v=mobile-nav-pages-20261212"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Project — YI XIAO ZHOU (ARGUS)</title><link rel="stylesheet" href="https://use.typekit.net/pks3krt.css"><link rel="stylesheet" href="style.css?v=mobile-nav-final-20261212"></head>
 <body class="project-page"><header class="site-header">
     <div class="header-left">
       <a class="identity" href="index.html">YI XIAO ZHOU (ARGUS)</a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="work.html">WORKS</a>
-        <a href="about.html">ABOUT</a>
+        <a href="work.html?v=nav-pages-final-20261212">WORKS</a>
+        <a href="about.html?v=nav-pages-final-20261212">ABOUT</a>
         <a href="mailto:argusone1107@gmail.com">CONTACT</a>
       </nav>
     </div>
@@ -17,8 +17,8 @@ const projects={
  'detour':{title:'DETOUR, PUBLICATION DESIGN, 2026',images:['images/projects/detour/02.jpg','images/projects/detour/01.jpg'],alt:'Detour publication design'},
  'visit-arnhem':{title:'VISIT ARNHEM, LA ARTBOOK FAIR, 2026',images:['images/projects/visit-arnhem/billboard-2-resize.jpg'],alt:'Visit Arnhem, LA Artbook Fair'},
  'personal-property':{title:'PERSONAL PROPERTY, PUBLICATION DESIGN, 2025',images:['p-e.jpg','cover.jpg','p-1.jpg','p-2.jpg','p-e2.jpg'].map(file=>`images/projects/personal-property/${file}`),alt:'Personal Property publication design'},
- 'workout-typografie':{title:'WORKOUT TYPOGRAFIE, ARNHEM, 2026',images:Array.from({length:8},(_,i)=>`images/projects/workout-typografie/${String(i+1).padStart(2,'0')}.jpg`),alt:'Workplaats Typografie project'},
- 'typography':{title:'WORKOUT TYPOGRAFIE, ARNHEM, 2026',images:Array.from({length:8},(_,i)=>`images/projects/workout-typografie/${String(i+1).padStart(2,'0')}.jpg`),alt:'Workplaats Typografie project'},
+ 'workout-typografie':{title:'WORKOUT TYPOGRAFIE, ARNHEM, 2026',images:['08.jpg',...Array.from({length:7},(_,i)=>`${String(i+1).padStart(2,'0')}.jpg`)].map(file=>`images/projects/workout-typografie/${file}`),alt:'Workplaats Typografie project'},
+ 'typography':{title:'WORKOUT TYPOGRAFIE, ARNHEM, 2026',images:['08.jpg',...Array.from({length:7},(_,i)=>`${String(i+1).padStart(2,'0')}.jpg`)].map(file=>`images/projects/workout-typografie/${file}`),alt:'Workplaats Typografie project'},
  'alice-postcard':{title:'ALICE THROUGH THE LOOKING-GLASS, POSTCARD',images:['images/cabinet-alice.jpg'],alt:'Alice Through the Looking-Glass postcard'},
  'figure':{title:'',images:['images/cabinet-figure.jpg'],alt:'Figure seen through a reflective window'}
 };
