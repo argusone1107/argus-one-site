@@ -150,4 +150,6 @@ a { color: inherit; text-decoration: none; }
   .works-page .main-nav a:nth-child(2), .works-page .main-nav a:nth-child(3),
   .about-page .main-nav a:nth-child(1), .about-page .main-nav a:nth-child(3),
   .project-page .main-nav a:nth-child(2), .project-page .main-nav a:nth-child(3) { display: none !important; }
+  .column-footer { align-items: baseline; flex-wrap: nowrap; gap: 5px; }
+  .column-footer > * { white-space: nowrap; }
 }
