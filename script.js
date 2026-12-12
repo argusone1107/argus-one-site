@@ -91,6 +91,8 @@
       p.pixelDensity(Math.min(window.devicePixelRatio || 1, 2));
       generateTrail();
       window.addEventListener('pointerdown', (event) => {
+        const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+        if (target?.closest('.work-column .work-card')) return;
         if (phase === 'fade' || phase === 'waiting-next') return;
         const rect = canvas.elt.getBoundingClientRect();
         const x = event.clientX - rect.left, y = event.clientY - rect.top;
