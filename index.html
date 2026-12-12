@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>YI XIAO ZHOU (ARGUS) — Portfolio</title>
   <link rel="stylesheet" href="https://use.typekit.net/pks3krt.css">
-  <link rel="stylesheet" href="style.css?v=footer-trail-sync-20261212">
+  <link rel="stylesheet" href="style.css?v=ramp-mobile-scroll-20261212">
 </head>
 <body class="home-page">
   <header class="site-header">
@@ -102,6 +102,20 @@
     </aside>
   </main>
 
+  <!-- Click a work or Archive image to toggle its K50 ramp. -->
+  <script>
+    (() => {
+      document.querySelectorAll('.work-column .work-card, .cabinet-column .cabinet-card').forEach((card) => {
+        const image = card.querySelector('img');
+        if (!image) return;
+        card.addEventListener('click', (event) => {
+          if (event.target !== image) return;
+          if (card.matches('.work-card')) event.preventDefault();
+          card.classList.toggle('color-preview');
+        });
+      });
+    })();
+  </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.13/p5.min.js"></script><script src="script.js?v=desktop-trail-20261212"></script>
 </body>
 </html>

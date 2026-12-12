@@ -76,6 +76,11 @@ a { color: inherit; text-decoration: none; }
 .caption { display: block; margin: 0; line-height: 1.2; }
 .work-column .caption, .cabinet-column .caption { position: absolute; left: 2.5mm; bottom: 2.5mm; z-index: 3; color: #fff; mix-blend-mode: difference; pointer-events: none; }
 .cabinet-card img { display: block; width: 100%; height: auto; }
+/* Neutral K50 grayscale treatment for work and archive images. */
+.cabinet-column .cabinet-card img { filter: grayscale(1); opacity: .5; transition: filter .35s ease, opacity .35s ease; }
+.cabinet-column .cabinet-card.color-preview img { filter: none; opacity: 1; }
+.home-page .work-column .work-image { filter: grayscale(1) contrast(1.1) brightness(1.03); opacity: .73; transition: filter .35s ease, opacity .35s ease; }
+.home-page .work-column .work-card.color-preview .work-image { filter: none; opacity: 1; }
 .cabinet-column .caption, .work-column .caption, .note, .project-meta, .column-footer {
   font-family: "fenwick", sans-serif;
   font-style: normal;
@@ -88,16 +93,17 @@ a { color: inherit; text-decoration: none; }
 .column-footer { display: flex; justify-content: space-between; gap: 8px; padding: 18px 0 8px; border-top: 1px solid var(--hairline); margin-top: 38px; }
 #generative-layer { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
 @media (max-width: 700px) {
-  html, body { overflow: auto; }
-  body { min-height: 100%; }
+  html, body { height: 100%; overflow: hidden; }
+  body { min-height: 0; }
   .site-header { height: 48px; font-size: 11pt; }
   .header-left { gap: 0; padding-right: 3mm; }
   .header-left { position: static; }
   .main-nav { position: static; margin-left: 2.5mm; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; white-space: normal; }
   .main-nav { gap: 0.83mm; }
   .cabinet-label { padding-left: 10px; }
-  .columns { height: auto; min-height: calc(100dvh - 75px); grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
-  .column-scroll { overflow: visible; height: auto; }
+  .columns { height: calc(100dvh - var(--page-edge) * 2); min-height: 0; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); }
+  .column { min-height: 0; }
+  .column-scroll { height: 100%; overflow-y: auto; overscroll-behavior-y: contain; }
   .cabinet-column { padding-left: 10px; }
   .work-column .column-scroll { padding-top: 0; }
   .cabinet-column .column-scroll { padding-top: 0; }
