@@ -81,6 +81,13 @@ a { color: inherit; text-decoration: none; }
 .cabinet-column .cabinet-card.color-preview img { filter: none; opacity: 1; }
 .home-page .work-column .work-image { filter: grayscale(1) contrast(1.1) brightness(1.03); opacity: .73; transition: filter .35s ease, opacity .35s ease; }
 .home-page .work-column .work-card.color-preview .work-image { filter: none; opacity: 1; }
+.work-column .work-card:not(.color-preview)::after,
+.cabinet-column .cabinet-card:not(.color-preview)::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1 0 0 0 -.58'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 128px 128px; background-repeat: repeat;
+  opacity: .8; mix-blend-mode: screen;
+}
 .cabinet-column .caption, .work-column .caption, .note, .project-meta, .column-footer {
   font-family: "fenwick", sans-serif;
   font-style: normal;
@@ -110,6 +117,7 @@ a { color: inherit; text-decoration: none; }
   .work-image { width: 100%; height: 42vh; min-height: 210px; }
   .section-title { margin-bottom: 15px; }
   .caption { font-size: 7pt; }
+  .work-column .caption, .cabinet-column .caption { left: .5mm; bottom: .5mm; }
   .cabinet-card + .cabinet-card { margin-top: 0; }
   .project-scroll { height: calc(100dvh - var(--page-edge) * 2); overflow: hidden; }
   .project-view, .project-gallery, .project-slide { height: 100%; }
