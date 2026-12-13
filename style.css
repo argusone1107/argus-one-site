@@ -31,7 +31,7 @@ a { color: inherit; text-decoration: none; }
 .about-page .about-columns { gap: 0; }
 .about-page .about-left { display: flex; flex-direction: column; padding: 15.4px 2.5mm 2.5mm 0; }
 .about-page .about-experience { flex: 1 1 auto; }
-@media (min-width: 701px) { .about-page .about-left { padding-top: 55px; } }
+@media (min-width: 701px) { .about-page .about-left { padding-top: 62px; } }
 .about-page .experience-list { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2mm; margin: 0; padding: 0; }
 .about-page .experience-list li { display: grid; grid-template-columns: 3em minmax(0, 1fr); column-gap: 1.5mm; margin: 0; }
 .about-page .experience-list time { white-space: nowrap; }
