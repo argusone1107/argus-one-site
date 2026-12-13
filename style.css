@@ -131,8 +131,8 @@ a { color: inherit; text-decoration: none; }
 .text-panel { padding: 8px 24px 40px 0; max-width: 860px; font-size: 10pt; line-height: 1.35; }
 .text-panel h1, .text-panel h2 { font-size: 10pt; line-height: 1.1; margin: 0 0 22px; }
 .index-list { list-style: none; padding: 0; margin: 0; }
-.index-list li { border-top: 1px solid var(--hairline); padding: 0; }
-.works-page .index-list a { display: block; position: relative; z-index: 3; width: 100%; padding: 6.5px 0; }
+.index-list li { border-top: 1px solid var(--hairline); padding: 6.5px 0; }
+.works-page .index-list a { position: relative; z-index: 3; pointer-events: auto; touch-action: manipulation; }
 .index-list li:last-child { border-bottom: 1px solid var(--hairline); }
 .project-meta { margin-top: 8px; }
 .project-scroll { overflow-y: auto; overflow-x: hidden; }
