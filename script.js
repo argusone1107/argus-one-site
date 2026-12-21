@@ -70,16 +70,22 @@
       for (let i = 0; i < count - 1; i++) {
         const a = trail[i], b = trail[i + 1], t = Math.pow(a.progress, 1.6);
         const weight = p.map(t, 0, 1, settings.weight * .15, settings.weight);
-        p.strokeWeight(Math.max(.8, weight + p.map(p.noise(i * .03), 0, 1, -weight * .12, weight * .12)));
+        a.diameter = Math.max(.8, weight + p.map(p.noise(i * .03), 0, 1, -weight * .12, weight * .12));
+        p.strokeWeight(a.diameter);
         p.line(a.x, a.y, b.x, b.y);
       }
+      p.pop();
     }
     function pointHitsTrail(x, y) {
-      const limit = Math.max(13, settings.weight);
-      for (let i = 1; i < Math.min(visible, trail.length); i += 3) {
+      // Undo the centre-based scale used by drawTrail.
+      const scale = settings.displayScale;
+      x = p.width / 2 + (x - p.width / 2) / scale;
+      y = p.height / 2 + (y - p.height / 2) / scale;
+      const padding = 10 / scale;
+      for (let i = 1; i < visible; i++) {
         const a = trail[i - 1], b = trail[i], dx = b.x - a.x, dy = b.y - a.y;
         const t = p.constrain(((x-a.x)*dx + (y-a.y)*dy) / (dx*dx + dy*dy || 1), 0, 1);
-        if (p.dist(x, y, a.x+t*dx, a.y+t*dy) < limit) return true;
+        if (p.dist(x, y, a.x+t*dx, a.y+t*dy) <= a.diameter / 2 + padding) return true;
       }
       return false;
     }
@@ -90,13 +96,19 @@
       canvas.style('position', 'fixed'); canvas.style('inset', '0'); canvas.style('z-index', '2'); canvas.style('pointer-events', 'none');
       p.pixelDensity(Math.min(window.devicePixelRatio || 1, 2));
       generateTrail();
-      window.addEventListener('pointerdown', (event) => {
-        const target = event.target instanceof Element ? event.target : event.target?.parentElement;
-        if (target?.closest('a, button, input, select, textarea, .work-column .work-card')) return;
+      // Capture the click before the underlying image can toggle colour or navigate.
+      window.addEventListener('click', (event) => {
+        if (event.detail === 0 || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        if (event.target.closest?.('a:not(.work-card), button, input, select, textarea')) return;
         if (phase === 'fade' || phase === 'waiting-next') return;
         const rect = canvas.elt.getBoundingClientRect();
-        const x = event.clientX - rect.left, y = event.clientY - rect.top;
-        if (pointHitsTrail(x, y)) { event.preventDefault(); phase = 'fade'; phaseAt = p.millis(); }
+        const x = (event.clientX - rect.left) * p.width / rect.width;
+        const y = (event.clientY - rect.top) * p.height / rect.height;
+        if (!pointHitsTrail(x, y)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        phase = 'fade';
+        phaseAt = p.millis();
       }, true);
     };
     p.draw = () => {
