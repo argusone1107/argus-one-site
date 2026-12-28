@@ -43,7 +43,7 @@ a { color: inherit; text-decoration: none; }
 .about-page .about-statement { padding: 0 0 0 2.5mm; }
 @media (min-width: 701px) {
   .about-page .about-links { top: 13px; right: calc(22px + 2.5mm); }
-  .about-page .about-statement { padding-top: 13px; }
+  .about-page .about-statement { position: relative; top: 13px; }
 }
 .site-header {
   position: fixed; top: var(--page-edge); left: var(--page-edge); right: var(--page-edge);
